@@ -11,3 +11,6 @@
 -keepclassmembers class com.keyguard.vault.** {
     *** Companion;
 }
+
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn javax.annotation.**
