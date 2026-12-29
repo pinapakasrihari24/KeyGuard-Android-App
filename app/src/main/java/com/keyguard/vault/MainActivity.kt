@@ -517,7 +517,7 @@ fun MasterPasswordAuthScreen(
 // ==============================================================================
 // MAIN VAULT HOST
 // ==============================================================================
-private enum class VaultItemType(val label: String) {
+enum class VaultItemType(val label: String) {
     LOGINS("Logins"),
     CARDS("Cards"),
     NOTES("Notes"),

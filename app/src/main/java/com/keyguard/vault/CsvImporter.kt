@@ -6,7 +6,7 @@ object CsvImporter {
         val rows = parseCsvRows(csvText)
         if (rows.size < 2) return emptyList()
 
-        val headers = rows.first().map { it.trim().lowercase().removePrefix("﻿") }
+        val headers = rows.first().map { it.trim().lowercase().removePrefix("\uFEFF") }
 
         fun indexOfAny(vararg names: String): Int {
             for (n in names) {
@@ -82,9 +82,8 @@ object CsvImporter {
                         currentRow.add(field.toString())
                         field.clear()
                     }
-                    '' -> { /* ignore CR */ }
-                    '
-' -> {
+                    '\r' -> { /* ignore CR */ }
+                    '\n' -> {
                         currentRow.add(field.toString())
                         field.clear()
                         if (currentRow.any { it.isNotBlank() }) rows.add(currentRow.toList())
